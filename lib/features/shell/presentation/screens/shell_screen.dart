@@ -2,32 +2,59 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class ShellScreen extends StatelessWidget {
-  final Widget child; // The active tab content
+  final Widget child;
 
   const ShellScreen({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: child, // Render the current route here
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _calculateSelectedIndex(context),
-        onDestinationSelected: (index) => _onItemTapped(index, context),
-        indicatorColor: Colors.transparent,
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_filled), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
-          NavigationDestination(icon: Icon(Icons.add), label: 'Create'),
-          NavigationDestination(
-              icon: Icon(Icons.chat_bubble_rounded), label: 'Inbox'),
-          NavigationDestination(
+      body: child,
+      bottomNavigationBar: Theme(
+        data: Theme.of(context).copyWith(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+        ),
+        child: NavigationBar(
+          selectedIndex: _calculateSelectedIndex(context),
+          onDestinationSelected: (index) => _onItemTapped(index, context),
+          backgroundColor: Colors.white,
+          indicatorColor:
+              Colors.transparent, // Pinterest doesn't use a pill indicator
+          height: 60,
+          elevation: 0,
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined, size: 28),
+              selectedIcon: Icon(Icons.home, size: 28, color: Colors.black),
+              label: 'Home',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.search, size: 28),
+              selectedIcon: Icon(Icons.search, size: 28, color: Colors.black),
+              label: 'Search',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.add, size: 28),
+              selectedIcon: Icon(Icons.add, size: 28, color: Colors.black),
+              label: 'Create',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.chat_bubble_outline_rounded, size: 26),
+              selectedIcon: Icon(Icons.chat_bubble_rounded,
+                  size: 26, color: Colors.black),
+              label: 'Inbox',
+            ),
+            NavigationDestination(
               icon: CircleAvatar(
                 radius: 12,
-                backgroundImage: NetworkImage(
-                    'https://i.pravatar.cc/150?u=a042581f4e29026704d'), // Placeholder
+                backgroundColor: Colors.grey,
+                child: Icon(Icons.person, size: 16, color: Colors.white),
               ),
-              label: 'Profile'),
-        ],
+              label: 'Saved',
+            ),
+          ],
+        ),
       ),
     );
   }

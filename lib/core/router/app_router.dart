@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pinterest_clone/features/auth/presentation/screens/signup_screen.dart';
+import 'package:pinterest_clone/features/feed/domain/entities/pin.dart';
+import 'package:pinterest_clone/features/pin_details/presentation/screens/pin_detail_screen.dart';
+import 'package:pinterest_clone/features/profile/presentation/screens/settings_screen.dart';
 
 // Screens
 import '../../features/auth/presentation/screens/login_screen.dart';
@@ -79,6 +82,23 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const SignUpScreen(),
           ),
         ],
+      ),
+
+      GoRoute(
+        path: '/pin_detail',
+        parentNavigatorKey:
+            _rootNavigatorKey, // Important: Covers the entire screen
+        builder: (context, state) {
+          // We pass the Pin object directly for instant loading
+          final pin = state.extra as Pin;
+          return PinDetailScreen(pin: pin);
+        },
+      ),
+
+      //  SETTINGS ROUTE
+      GoRoute(
+        path: '/settings',
+        builder: (context, state) => const SettingsScreen(),
       ),
     ],
   );
