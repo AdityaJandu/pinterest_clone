@@ -3,9 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pinterest_clone/features/auth/presentation/screens/signup_screen.dart';
+import 'package:pinterest_clone/features/create/presentation/screens/create_screen.dart';
 import 'package:pinterest_clone/features/feed/domain/entities/pin.dart';
+import 'package:pinterest_clone/features/inbox/presentation/screens/inbox_screen.dart';
 import 'package:pinterest_clone/features/pin_details/presentation/screens/pin_detail_screen.dart';
 import 'package:pinterest_clone/features/profile/presentation/screens/settings_screen.dart';
+import 'package:pinterest_clone/features/search/presentation/screens/search_screen.dart';
 
 // Screens
 import '../../features/auth/presentation/screens/login_screen.dart';
@@ -59,17 +62,18 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           return ShellScreen(child: child);
         },
         routes: [
-          // Home / Feed
+          // Feed
           GoRoute(
             path: '/',
             builder: (context, state) => const FeedScreen(),
           ),
+
           // Search (Placeholder)
           GoRoute(
             path: '/search',
-            builder: (context, state) =>
-                const Scaffold(body: Center(child: Text("Search"))),
+            builder: (context, state) => const SearchScreen(),
           ),
+
           // Profile
           GoRoute(
             path: '/profile',
@@ -80,6 +84,18 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/signup',
             builder: (context, state) => const SignUpScreen(),
+          ),
+
+          // Create
+          GoRoute(
+            path: '/create',
+            builder: (context, state) => const CreateScreen(),
+          ),
+
+          // Inbox
+          GoRoute(
+            path: '/inbox',
+            builder: (context, state) => const InboxScreen(),
           ),
         ],
       ),

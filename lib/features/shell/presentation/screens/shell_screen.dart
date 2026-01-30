@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -40,8 +41,8 @@ class ShellScreen extends StatelessWidget {
               label: 'Create',
             ),
             NavigationDestination(
-              icon: Icon(Icons.chat_bubble_outline_rounded, size: 26),
-              selectedIcon: Icon(Icons.chat_bubble_rounded,
+              icon: Icon(CupertinoIcons.chat_bubble, size: 26),
+              selectedIcon: Icon(CupertinoIcons.chat_bubble_fill,
                   size: 26, color: Colors.black),
               label: 'Inbox',
             ),

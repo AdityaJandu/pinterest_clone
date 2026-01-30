@@ -27,6 +27,29 @@ class PinterestCloneApp extends ConsumerWidget {
     return ClerkAuth(
       config: ClerkAuthConfig(
         publishableKey: clerkKey,
+        loading: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Container(
+            color: Colors.white,
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset('assets/pinterest.png', width: 96, height: 96),
+                  const SizedBox(height: 60),
+                  const SizedBox(
+                    width: 40,
+                    height: 40,
+                    child: CircularProgressIndicator.adaptive(
+                      strokeWidth: 2,
+                      backgroundColor: Color(0xFFE60023),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
       // 3. MaterialApp comes NEXT (It creates the ScaffoldMessenger)
       child: MaterialApp.router(
