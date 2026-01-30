@@ -2,15 +2,13 @@ import 'package:clerk_flutter/clerk_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:pinterest_clone/features/auth/presentation/screens/signup_screen.dart';
-import 'package:pinterest_clone/features/create/presentation/screens/create_screen.dart';
-import 'package:pinterest_clone/features/feed/domain/entities/pin.dart';
-import 'package:pinterest_clone/features/inbox/presentation/screens/inbox_screen.dart';
-import 'package:pinterest_clone/features/pin_details/presentation/screens/pin_detail_screen.dart';
-import 'package:pinterest_clone/features/profile/presentation/screens/settings_screen.dart';
-import 'package:pinterest_clone/features/search/presentation/screens/search_screen.dart';
-
-// Screens
+import '../../features/auth/presentation/screens/signup_screen.dart';
+import '../../features/feed/domain/entities/pin.dart';
+import '../../features/inbox/presentation/screens/inbox_screen.dart';
+import '../../features/inbox/presentation/screens/messages_screen.dart';
+import '../../features/pin_details/presentation/screens/pin_detail_screen.dart';
+import '../../features/profile/presentation/screens/settings_screen.dart';
+import '../../features/search/presentation/screens/search_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/shell/presentation/screens/shell_screen.dart';
 import '../../features/feed/presentation/screens/feed_screen.dart';
@@ -33,7 +31,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       final isLoggedIn = auth.user != null;
 
       final isLoggingIn = state.uri.path == '/login';
-      final isSigningUp = state.uri.path == '/signup'; // <--- Allow this!
+      final isSigningUp = state.uri.path == '/signup';
 
       // If NOT logged in & NOT on a public page -> Go to Login
       if (!isLoggedIn && !isLoggingIn && !isSigningUp) {
@@ -86,32 +84,32 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const SignUpScreen(),
           ),
 
-          // Create
-          GoRoute(
-            path: '/create',
-            builder: (context, state) => const CreateScreen(),
-          ),
-
           // Inbox
           GoRoute(
             path: '/inbox',
             builder: (context, state) => const InboxScreen(),
+            routes: [
+              // Sub-route: /inbox/messages
+              GoRoute(
+                path: '/messages',
+                builder: (context, state) => const MessagesScreen(),
+              ),
+            ],
           ),
         ],
       ),
 
+      // PIN DETAILS
       GoRoute(
         path: '/pin_detail',
-        parentNavigatorKey:
-            _rootNavigatorKey, // Important: Covers the entire screen
+        parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) {
-          // We pass the Pin object directly for instant loading
           final pin = state.extra as Pin;
           return PinDetailScreen(pin: pin);
         },
       ),
 
-      //  SETTINGS ROUTE
+      // SETTINGS ROUTE
       GoRoute(
         path: '/settings',
         builder: (context, state) => const SettingsScreen(),

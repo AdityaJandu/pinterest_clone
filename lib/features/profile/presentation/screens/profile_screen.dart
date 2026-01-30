@@ -1,6 +1,7 @@
 import 'package:clerk_flutter/clerk_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/utils/dialogs_utils.dart';
 import '../widgets/empty_state_widget.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -106,7 +107,9 @@ class ProfileScreen extends StatelessWidget {
                     subtitle:
                         "Pins are sparks of inspiration. Boards are where they live. Create boards to organize your Pins your way.",
                     buttonText: "Create a board",
-                    onJsPressed: () {},
+                    onJsPressed: () {
+                      showNotAvailableDialog(context);
+                    },
                   ),
 
                   // Tab 3: Collages
@@ -116,7 +119,9 @@ class ProfileScreen extends StatelessWidget {
                     subtitle:
                         "Snip-and-paste the best parts of your favorite Pins to create something completely new.",
                     buttonText: "Create collage",
-                    onJsPressed: () {},
+                    onJsPressed: () {
+                      showNotAvailableDialog(context);
+                    },
                   ),
                 ],
               ),
